@@ -697,27 +697,34 @@ function valF(x,end){const p=pxOn(x,end||today());return p?rnd(units(x,end)*p):c
 const invVal=end=>S.inv?sum(S.inv.funds,x=>valF(x,end)):0;
 const invBought=end=>S.inv?sum(S.inv.buys.filter(b=>!end||b.d<=end),b=>b.a):0;
 function advD(d,ev){if(ev!='m')return addD(d,+ev);const x=new Date(d+'T12:00'),day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+1);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return ymd(x)}
-function genInv(){if(!S.inv||(SB.sync&&!SB.ready))return;let ch=0;const t=today();
-S.inv.funds.forEach(x=>{while(x.amt>0&&x.next&&x.next<=t){const p=pxBuy(x,x.next);if(!p)break;const id=x.id+'@'+x.next;if(!S.inv.buys.some(b=>b.id==id))S.inv.buys.push({id,f:x.id,d:x.next,a:x.amt,u:+(x.amt/p).toFixed(6),est:true});x.next=advD(x.next,x.every);ch=1}});
+const plansOf=x=>[x].concat(x.plans||[]);
+function mergeFunds(){const I=S.inv;let ch=0;for(let i=0;i<I.funds.length;i++){const a=I.funds[i];for(let j=I.funds.length-1;j>i;j--){const b=I.funds[j];if(b.isin!=a.isin)continue;
+a.units0=+((a.units0||0)+(b.units0||0)).toFixed(6);a.cost0=rnd((a.cost0||0)+(b.cost0||0));
+const extra=[{id:b.id,amt:b.amt,next:b.next,every:b.every}].concat(b.plans||[]).filter(q=>q.amt>0);if(extra.length)a.plans=(a.plans||[]).concat(extra);
+a.old=(a.old||[]).concat(b.old||[]).sort((m,n)=>m.d.localeCompare(n.d));a.man=Object.assign({},b.man,a.man);I.buys.forEach(k=>{if(k.f==b.id)k.f=a.id});I.funds.splice(j,1);ch=1}}return ch}
+function genInv(){if(!S.inv||(SB.sync&&!SB.ready))return;let ch=mergeFunds();const t=today();
+S.inv.funds.forEach(x=>plansOf(x).forEach((q,n)=>{while(q.amt>0&&q.next&&q.next<=t){const p=pxBuy(x,q.next);if(!p)break;const id=x.id+'@'+q.next+(n?'#'+q.id:'');if(!S.inv.buys.some(b=>b.id==id))S.inv.buys.push({id,f:x.id,d:q.next,a:q.amt,u:+(q.amt/p).toFixed(6),est:true});q.next=advD(q.next,q.every);ch=1}}));
 S.inv.buys.forEach(b=>{if(!b.est)return;const x=S.inv.funds.find(y=>y.id==b.f);if(!x)return;const s=serie(x),k=Object.keys(s).sort().find(i=>i>=b.d);if(!k)return;const u=+(b.a/s[k]).toFixed(6);if(u!=b.u){b.u=u;ch=1}});
 if(ch)save()}
-async function fetchPx(force){if(DEMO)return;const I=IV();if(!I.key||!I.funds.length)return;const from=addD(today(),-360);let bad=[];
-for(const x of I.funds){const c=PX[x.isin];if(!force&&c&&c.got==today())continue;
-try{const r=await fetch('https://eodhd.com/api/eod/'+encodeURIComponent(x.isin)+'.EUFUND?fmt=json&from='+from+'&api_token='+encodeURIComponent(I.key));if(!r.ok)throw new Error(r.status==401||r.status==403?'clave no válida':'error '+r.status);
-const s={};(await r.json()).forEach(o=>{if(o.date&&+o.close>0)s[o.date]=+o.close});if(!Object.keys(s).length)throw new Error('sin precios para ese ISIN');PX[x.isin]={got:today(),s}}
-catch(e){bad.push(x.isin+': '+(e.message||'sin conexión'))}}
+const PXURL='https://raw.githubusercontent.com/albertomarcosimo-design/Mi-paga-APP/main/precios.json';
+async function fetchPx(force){if(DEMO)return;const I=IV();if(!I.funds.length)return;if(!force&&I.funds.every(x=>PX[x.isin]&&PX[x.isin].got==today()))return;let J;
+try{const r=await fetch(PXURL+'?t='+Date.now());if(!r.ok)throw new Error(r.status==404?'todavía no existe el archivo de precios':'error '+r.status);J=await r.json()}
+catch(e){invMsg='No se pudo actualizar: '+(e.name=='TypeError'?'sin conexión':e.message);return}
+const bad=[];for(const x of I.funds){const s=(J.funds||{})[x.isin];if(s&&Object.keys(s).length)PX[x.isin]={got:today(),s};else bad.push(x.isin)}
 try{localStorage.setItem('lara_inv_px',JSON.stringify(PX))}catch(e){}
-invMsg=bad.length?'No se pudo actualizar ('+bad.join(' · ')+')':'Precios consultados a las '+hm()}
+invMsg=bad.length?'No hay precios para '+bad.join(' · '):'Precios consultados a las '+hm()}
 async function invRun(force){await fetchPx(force);genInv();const a=document.activeElement;if(tab=='cue'&&(force||!a||!/INPUT|SELECT/.test(a.tagName)))R()}
-function invKey(v){IV().key=v.trim();save();invRun(true)}
 function invFund(id){const I=IV(),x=I.funds.find(y=>y.id==id),p=id||'new',g=k=>$('iv'+k+p).value.trim();
 const isin=g('i').toUpperCase().replace(/\s/g,''),name=g('n'),u=pf(g('u')),c=pf(g('c')),amt=pf(g('a'))||0,ev=g('e');let next=g('d');
 if(!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(isin)){toast('El ISIN tiene 12 caracteres');return}
 if(!(u>=0)||!(c>=0)){toast('Escribe participaciones y dinero aportado');return}
 if(amt>0&&(!next||next<today())){toast('La próxima compra debe ser hoy o más adelante');return}
+const plans=[...$('ivp'+p).querySelectorAll('.ivp')].map(e=>({id:e.dataset.id,amt:rnd(pf(e.querySelector('.pa').value)||0),every:e.querySelector('.pe').value,next:e.querySelector('.pd').value})).filter(q=>q.amt>0);
+if(plans.some(q=>!q.next||q.next<today())){toast('La próxima compra debe ser hoy o más adelante');return}
+if(!x&&I.funds.some(y=>y.isin==isin)){toast('Ya tienes ese fondo: ábrelo y añade otra compra periódica');return}
 if(!S.since)S.since=today();if(!I.since)I.since=today();
 const o=x||{id:uid()};if(!x)I.funds.push(o);
-Object.assign(o,{isin,name:name||isin,amt:rnd(amt),next,every:ev,units0:+(u-I.buys.filter(b=>b.f==o.id).reduce((a,b)=>a+b.u,0)).toFixed(6),cost0:rnd(c-sum(I.buys.filter(b=>b.f==o.id),b=>b.a))});
+Object.assign(o,{isin,name:name||isin,amt:rnd(amt),next,every:ev,plans,units0:+(u-I.buys.filter(b=>b.f==o.id).reduce((a,b)=>a+b.u,0)).toFixed(6),cost0:rnd(c-sum(I.buys.filter(b=>b.f==o.id),b=>b.a))});
 invOpen=false;save();R();toast('Fondo guardado');invRun(true)}
 function invDelF(id){if(!confirm('¿Quitar este fondo y su historial de compras? La liquidez no cambia.'))return;const I=IV(),x=I.funds.find(y=>y.id==id);S.acc[MI]=(S.acc[MI]||0)-sum(buysOf(x),b=>b.a);I.buys=I.buys.filter(b=>b.f!=id);I.funds=I.funds.filter(y=>y.id!=id);save();R()}
 function invMan(id){const x=IV().funds.find(y=>y.id==id),v=pf(prompt('Precio de hoy de una participación (€), tal como lo ves en MyInvestor:')||'');if(!(v>0))return;(x.man||(x.man={}))[today()]=v;save();genInv();R()}
@@ -742,24 +749,28 @@ function invClear(id){const x=IV().funds.find(y=>y.id==id);if(!confirm('¿Borrar
 function invHist(x){const o=x.old||[],u=o.reduce((a,r)=>a+r.u,0),du=(x.units0||0)-u,dc=rnd((x.cost0||0)-sum(o,r=>r.a)),fine=Math.abs(du)<0.01&&Math.abs(dc)<1;
 return`<p class="lab" style="margin-top:14px">Órdenes antiguas</p><textarea id="ivo${x.id}" rows="4" placeholder="15/01/2026 50,00 0,6123&#10;29/01/2026 50,00 0,6087" style="width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx)"></textarea><div class="tip">Una por línea: fecha, importe en € y participaciones.</div>
 <button class="chip" style="margin-top:8px" onclick="invImport('${x.id}')">Añadir órdenes</button>${o.length?`<button class="chip" style="margin-top:8px" onclick="invClear('${x.id}')">Borrar historial</button><div class="${fine?'tip':'al'}" style="margin-top:8px">${o.length} ${o.length==1?'orden':'órdenes'} desde el ${sd(o[0].d)}. ${fine?'Cuadra con tus totales.':'No cuadra con tus totales: '+(du>0?'faltan ':'sobran ')+nu(Math.abs(du))+' participaciones y '+(dc>0?'faltan ':'sobran ')+f(Math.abs(dc))+'.'}</div>`:''}`}
+function planRow(q){return`<div class="grid ivp" data-id="${q.id}" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+<div><p class="lab">Otra compra (€)</p><input class="pa" type="text" inputmode="decimal" value="${q.amt?String(q.amt).replace('.',','):''}" placeholder="0 = quitar"></div><div><p class="lab">Cada</p><select class="pe">${[['7','Semana'],['14','2 semanas'],['m','Mes']].map(o=>`<option value="${o[0]}" ${q.every==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+<div><p class="lab">Próxima compra</p><input class="pd" type="date" value="${q.next||''}"></div></div>`}
+function addPlan(id){$('ivp'+id).insertAdjacentHTML('beforeend',planRow({id:uid(),amt:0,every:'14',next:''}))}
 function invForm(x){const p=x?x.id:'new',v=(n)=>n===undefined?'':String(n).replace('.',',');
 return`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><p class="lab">${x?esc(x.name):'Añadir un fondo'}</p><div class="grid">
 <div><p class="lab">ISIN</p><input id="ivi${p}" value="${x?esc(x.isin):''}" autocapitalize="characters" autocorrect="off"></div><div><p class="lab">Nombre</p><input id="ivn${p}" value="${x?esc(x.name):''}"></div>
 <div><p class="lab">Participaciones que tienes hoy</p><input id="ivu${p}" type="text" inputmode="decimal" value="${x?v(+units(x).toFixed(6)):''}"></div><div><p class="lab">Total que has aportado (€)</p><input id="ivc${p}" type="text" inputmode="decimal" value="${x?v(cost(x)):''}"></div>
 <div><p class="lab">Compra automática (€)</p><input id="iva${p}" type="text" inputmode="decimal" value="${x&&x.amt?v(x.amt):''}" placeholder="0"></div><div><p class="lab">Cada</p><select id="ive${p}">${[['7','Semana'],['14','2 semanas'],['m','Mes']].map(o=>`<option value="${o[0]}" ${(x?x.every:'14')==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
 <div><p class="lab">Próxima compra</p><input id="ivd${p}" type="date" value="${x&&x.next?x.next:''}"></div></div>
+<div id="ivp${p}">${x?(x.plans||[]).map(planRow).join(''):''}</div>${x?`<button class="chip" style="margin-top:8px" onclick="addPlan('${x.id}')">+ Otra compra periódica</button><br>`:''}
 <button class="b" style="margin-top:10px" onclick="invFund('${x?x.id:''}')">${x?'Guardar cambios':'Añadir fondo'}</button>${x?`<button class="chip" style="margin-top:8px" onclick="invDelF('${x.id}')">Quitar fondo</button>${invHist(x)}`:''}</div>`}
 function invCard(){const I=IV(),liq=bal(MI),val=invVal(),ap=sum(I.funds,x=>cost(x)),g=rnd(val-ap),noPx=I.funds.filter(x=>!pxLast(x)),hist=I.buys.slice().sort((a,b)=>b.d.localeCompare(a.d));
 const top=I.funds.length?`<div class="grid"><div><div class="k">Invertido (valor hoy)</div><div class="v">${f(val)}</div></div><div><div class="k">Liquidez</div><div class="v ${liq<0?'neg':''}">${f(liq)}</div></div><div><div class="k">Aportado</div><div class="v">${f(ap)}</div></div><div><div class="k">Ganancia o pérdida</div><div class="v ${g<0?'neg':'pos'}">${noPx.length?'—':(g>0?'+':'')+f(g)+(ap?' · '+nu(g/ap*100,1)+' %':'')}</div></div></div>
 ${noPx.length?'<div class="al" style="margin-top:10px">Falta el precio de algún fondo: se muestra lo aportado, no su valor real.</div>':''}${liq<0?'<div class="al r" style="margin-top:10px">La liquidez sale en negativo: revisa el saldo o las compras.</div>':''}
-${I.funds.map(x=>{const L=pxLast(x);return`<div class="li"><div class="g">${esc(x.name)}<small>${nu(units(x))} participaciones${L?' · '+f(L.p)+' a '+sd(L.d):' · sin precio'}</small><small>${x.amt?'Compra de '+f(x.amt)+', próxima '+sd(x.next):'Sin compra automática'}</small></div><div style="text-align:right"><strong>${f(valF(x))}</strong><br><button class="chip" style="margin-top:4px" onclick="invMan('${x.id}')">Precio a mano</button></div></div>`}).join('')}
+${I.funds.map(x=>{const L=pxLast(x);return`<div class="li"><div class="g">${esc(x.name)}<small>${nu(units(x))} participaciones${L?' · '+f(L.p)+' a '+sd(L.d):' · sin precio'}</small><small>${plansOf(x).filter(q=>q.amt>0).map(q=>'Compra de '+f(q.amt)+', próxima '+sd(q.next)).join('<br>')||'Sin compra automática'}</small></div><div style="text-align:right"><strong>${f(valF(x))}</strong><br><button class="chip" style="margin-top:4px" onclick="invMan('${x.id}')">Precio a mano</button></div></div>`}).join('')}
 ${invChart()}
 ${hist.length?`<p class="lab" style="margin-top:14px">Compras de participaciones</p>${hist.slice(0,10).map(b=>{const x=I.funds.find(y=>y.id==b.f)||{};return`<div class="li"><div class="g">${esc(x.name||'')}<small>${sd(b.d)} · ${nu(b.u)} part.${b.est?' · estimada':''}</small></div><strong>${f(b.a)}</strong><button class="chip" onclick="invEditB('${b.id}')">Corregir</button><button class="x" onclick="invDelB('${b.id}')" aria-label="Borrar compra">✕</button></div>`}).join('')}`:''}`
 :'<p class="mut">Separa lo que tienes invertido de la liquidez. Antes de añadir un fondo, pon en «Saldo actual por cuenta» solo la liquidez de MyInvestor.</p>';
 return`<div class="card"><h2>Inversión en MyInvestor</h2>${top}
-<div class="tip">${esc(invMsg||(I.key?'':'Sin clave de precios: usa «Precio a mano».'))}</div>
+<div class="tip">${esc(invMsg||'Los precios se actualizan una vez al día.')}</div>
 <details ${invOpen?'open':''} ontoggle="invOpen=this.open" style="margin-top:8px"><summary style="cursor:pointer;font-weight:600;color:var(--acc)">Configurar fondos y precios</summary>
-<p class="lab" style="margin-top:10px">Clave de EODHD (precios, gratuita)</p><input type="password" value="${esc(I.key)}" onchange="invKey(this.value)" autocomplete="off">
 <button class="chip" style="margin-top:8px" onclick="invRun(true)">Actualizar precios ahora</button>
 ${I.funds.map(invForm).join('')}${invForm()}</details>
 <div class="tip">Valor orientativo: participaciones × último precio publicado, que llega con uno o dos días de retraso. El dato oficial es el de MyInvestor.</div></div>`}
