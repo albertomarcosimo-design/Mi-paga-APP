@@ -1,0 +1,50 @@
+name: Precios
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar precios
+        env:
+          EODHD_KEY: ${{ secrets.EODHD_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, sys, urllib.parse, urllib.request
+          ISINS = ['IE0032126645', 'IE0008248803']
+          key = os.environ.get('EODHD_KEY', '').strip()
+          if not key:
+              sys.exit('Falta el secreto EODHD_KEY')
+          try:
+              data = json.load(open('precios.json'))
+          except Exception:
+              data = {'funds': {}}
+          start = (datetime.date.today() - datetime.timedelta(days=360)).isoformat()
+          ok = 0
+          for isin in ISINS:
+              url = 'https://eodhd.com/api/eod/%s.EUFUND?fmt=json&from=%s&api_token=%s' % (isin, start, urllib.parse.quote(key))
+              try:
+                  rows = json.load(urllib.request.urlopen(url, timeout=30))
+                  prices = {r['date']: float(r['close']) for r in rows if r.get('date') and float(r.get('close') or 0) > 0}
+                  if not prices:
+                      raise ValueError('sin precios')
+                  data['funds'].setdefault(isin, {}).update(prices)
+                  ok += 1
+                  print(isin, 'OK', max(prices), prices[max(prices)])
+              except Exception as e:
+                  print('::warning::%s: %s' % (isin, getattr(e, 'code', None) or type(e).__name__))
+          if not ok:
+              sys.exit('No se ha podido descargar ningún precio')
+          json.dump(data, open('precios.json', 'w'), separators=(',', ':'), sort_keys=True)
+          PY
+      - name: Guardar
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add precios.json
+          git diff --cached --quiet || (git commit -m "Precios del día" && git push)
