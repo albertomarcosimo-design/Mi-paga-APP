@@ -153,6 +153,63 @@ h2 small{font-size:13px}
 .al.note .x{position:absolute;right:2px;top:2px;font-size:14px}
 .demo{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600}
 .demo a{color:inherit;margin-left:8px}
+.big,.v{white-space:nowrap;max-width:100%}
+.hero>div{min-width:0;flex:1}
+@media (max-width:430px){.hero{gap:10px!important}.hero>svg{width:96px;height:96px}}
+
+/* ===== Inversiones (ordenador) ===== */
+.ivrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.ivrow input[type=date]{width:auto;padding:8px 10px}
+.ivrow input[type=text]{width:90px;padding:8px 10px}
+.ivrow input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+.ivrow label{margin-left:12px}
+.drow.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ivk>.card{margin:0}
+.ivk{margin-bottom:16px}
+.ivc{position:relative;cursor:crosshair;user-select:none}
+.ivc svg{display:block;height:auto}
+.ivtip{position:absolute;top:6px;background:var(--tx);color:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px;pointer-events:none;white-space:nowrap}
+.ivtip[hidden]{display:none}
+.ivscroll{max-height:420px;overflow:auto}
+.ivt{width:100%;border-collapse:collapse;font-size:14px}
+.ivt th,.ivt td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ivt th{color:var(--mut);font-size:12px;font-weight:600;white-space:normal;vertical-align:bottom}
+.ivt th:first-child,.ivt td:first-child{text-align:left}
+.ivt small{display:block;color:var(--mut);font-weight:400}
+.ivt i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.ivcfg>summary{cursor:pointer;font-weight:600;color:var(--acc);padding:8px 0}
+.ivtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ivtop .dbar{margin:0}
+.ivtabs{display:flex;gap:4px;background:var(--card,#fff);border-radius:14px;padding:4px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.ivtabs button{border:0;background:none;color:var(--mut);font:600 14px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:10px;cursor:pointer}
+.ivtabs button.on{background:var(--acc);color:#fff}
+.ivhero{display:grid;grid-template-columns:minmax(260px,1fr) 1.6fr;gap:24px;align-items:center}
+.ivbig{font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.ivpill{display:inline-block;font-weight:700;margin:6px 8px 6px 0}
+.ivside{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-left:1px solid var(--line);padding-left:24px}
+.ivnote{margin:-6px 0 14px}
+.ivsp{flex:1}
+.ivrow select{width:auto;padding:8px 10px}
+.ivstrip{display:flex;flex-wrap:wrap;gap:6px 28px;padding:10px 0;border-top:1px solid var(--line);margin-top:6px;font-size:14px;color:var(--mut)}
+.ivstrip b{color:var(--tx);font-size:16px;margin-left:4px}
+.ivstrip b.pos{color:var(--acc)}.ivstrip b.neg{color:#b4493c}
+.drow.ivsplit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.ivalloc{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:8px 0 14px}
+.ivleg>div{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;margin-bottom:12px}
+.ivleg i{width:9px;height:9px;border-radius:50%}
+.ivleg small{grid-column:2/4;color:var(--mut)}
+.ivcheck{display:block;margin:4px 0 8px;font-size:14px}
+.ivcheck input{width:18px;height:18px;vertical-align:middle}
+@media (max-width:1200px){.ivt{font-size:13px}.ivt th,.ivt td{padding:6px 3px}.ivhero{grid-template-columns:1fr}.ivside{border:0;padding:0}.drow.ivsplit{grid-template-columns:1fr}}
+.ddal{grid-column:1/-1;column-span:all;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fbe9e6;border-left:4px solid #b4493c;color:#5c1f17;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.ddal strong,.ddal small{display:block}
+.ddrow{padding:12px 0;border-bottom:1px solid var(--line)}
+.ddh{display:flex;justify-content:space-between;font-weight:600}
+.ddh b{font-size:18px}.ddh b.neg{color:#b4493c}
+.ddlv{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
+.ddlv span{text-align:center;font-size:12px;padding:4px 0;border-radius:6px;background:var(--line);color:var(--mut)}
+.ddlv span.on{background:#b4493c;color:#fff;font-weight:700}
+.ddrow small{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -371,7 +428,7 @@ return`<div class="card"><div class="k">Saldo actual en tus cuentas</div><div cl
 <div class="bar" style="height:12px;display:flex;margin-top:10px">${AC.map((a,i)=>balE(a)>0?`<i style="width:${balE(a)/seg*100}%;background:${CC[i]}"></i>`:'').join('')}${cw>0?`<i style="width:${cw/seg*100}%;background:#b8a27a"></i>`:''}${iv>0?`<i style="width:${iv/seg*100}%;background:var(--pun)"></i>`:''}${pd>0?`<i style="width:${pd/seg*100}%;background:var(--rem)"></i>`:''}</div>
 <div class="lg">${AC.map((a,i)=>`<span style="--c:${CC[i]}">${a}</span>`).join('')}${cw>0?'<span style="--c:#b8a27a">Monedas</span>':''}${iv>0?'<span style="--c:var(--pun)">Invertido</span>':''}<span style="--c:var(--rem)">Me lo devuelven</span></div>
 <div class="tip">Todo valorado en euros (1 £ = ${fxs} €).</div></div>
-${invCard()}
+${DQ.matches?`<div class="card"><h2>Inversión en MyInvestor</h2><div class="v">${f(iv)}</div><button class="chip" style="margin-top:8px" onclick="go('invt')">Abrir Inversiones</button></div>`:invCard()}
 ${taxCard(rnd(tot-iv))}
 ${S.since?'':'<div class="al">Escribe cuánto tienes ahora en cada cuenta. A partir de ese momento se actualiza solo con tus gastos, ingresos y transferencias.</div>'}
 <div class="card"><h2>Saldo actual por cuenta</h2>${AC.map((a,i)=>`<div class="li"><span style="width:10px;height:10px;border-radius:50%;background:${CC[i]};flex:none"></span><div class="g">${a}<small>${NC[a]?'En libras · ≈ '+f(balE(a)):(a=='MyInvestor'&&S.inv&&S.inv.funds.length?'Solo la liquidez; lo invertido va aparte':'Cámbialo para corregir el saldo')}</small>${S.pacc==a&&pd>0?`<small style="color:var(--rem)">+ ${f(pd)} que me devuelven = ${f(balE(a)+pd)}</small>`:''}</div><input type="text" inputmode="decimal" step="0.01" value="${bal(a).toFixed(2)}" style="width:120px;text-align:right" onchange="setBal('${a}',this.value)" aria-label="Saldo de ${a}"></div>`).join('')}${pd>0&&!S.pacc?'<div class="tip">Elige abajo en qué cuenta te llega lo que me devuelven.</div>':''}</div>
@@ -713,7 +770,7 @@ catch(e){invMsg='No se pudo actualizar: '+(e.name=='TypeError'?'sin conexión':e
 const bad=[];for(const x of I.funds){const s=(J.funds||{})[x.isin];if(s&&Object.keys(s).length)PX[x.isin]={got:today(),s};else bad.push(x.isin)}
 try{localStorage.setItem('lara_inv_px',JSON.stringify(PX))}catch(e){}
 invMsg=bad.length?'No hay precios para '+bad.join(' · '):'Precios consultados a las '+hm()}
-async function invRun(force){await fetchPx(force);genInv();const a=document.activeElement;if(tab=='cue'&&(force||!a||!/INPUT|SELECT/.test(a.tagName)))R()}
+async function invRun(force){await fetchPx(force);genInv();const a=document.activeElement;if((tab=='cue'||tab=='invt')&&(force||!a||!/INPUT|SELECT/.test(a.tagName)))R();else ddPaint()}
 function invFund(id){const I=IV(),x=I.funds.find(y=>y.id==id),p=id||'new',g=k=>$('iv'+k+p).value.trim();
 const isin=g('i').toUpperCase().replace(/\s/g,''),name=g('n'),u=pf(g('u')),c=pf(g('c')),amt=pf(g('a'))||0,ev=g('e');let next=g('d');
 if(!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(isin)){toast('El ISIN tiene 12 caracteres');return}
@@ -760,7 +817,7 @@ return`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--l
 <div><p class="lab">Compra automática (€)</p><input id="iva${p}" type="text" inputmode="decimal" value="${x&&x.amt?v(x.amt):''}" placeholder="0"></div><div><p class="lab">Cada</p><select id="ive${p}">${[['7','Semana'],['14','2 semanas'],['m','Mes']].map(o=>`<option value="${o[0]}" ${(x?x.every:'14')==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
 <div><p class="lab">Próxima compra</p><input id="ivd${p}" type="date" value="${x&&x.next?x.next:''}"></div></div>
 <div id="ivp${p}">${x?(x.plans||[]).map(planRow).join(''):''}</div>${x?`<button class="chip" style="margin-top:8px" onclick="addPlan('${x.id}')">+ Otra compra periódica</button><br>`:''}
-<button class="b" style="margin-top:10px" onclick="invFund('${x?x.id:''}')">${x?'Guardar cambios':'Añadir fondo'}</button>${x?`<button class="chip" style="margin-top:8px" onclick="invDelF('${x.id}')">Quitar fondo</button>${invHist(x)}`:''}</div>`}
+<button class="b" style="margin-top:10px" onclick="invFund('${x?x.id:''}')">${x?'Guardar cambios':'Añadir fondo'}</button>${x?`<button class="chip" style="margin-top:8px" onclick="invDelF('${x.id}')">Quitar fondo</button>${pastBox(x)}${invHist(x)}`:''}</div>`}
 function invCard(){const I=IV(),liq=bal(MI),val=invVal(),ap=sum(I.funds,x=>cost(x)),g=rnd(val-ap),noPx=I.funds.filter(x=>!pxLast(x)),hist=I.buys.slice().sort((a,b)=>b.d.localeCompare(a.d));
 const top=I.funds.length?`<div class="grid"><div><div class="k">Invertido (valor hoy)</div><div class="v">${f(val)}</div></div><div><div class="k">Liquidez</div><div class="v ${liq<0?'neg':''}">${f(liq)}</div></div><div><div class="k">Aportado</div><div class="v">${f(ap)}</div></div><div><div class="k">Ganancia o pérdida</div><div class="v ${g<0?'neg':'pos'}">${noPx.length?'—':(g>0?'+':'')+f(g)+(ap?' · '+nu(g/ap*100,1)+' %':'')}</div></div></div>
 ${noPx.length?'<div class="al" style="margin-top:10px">Falta el precio de algún fondo: se muestra lo aportado, no su valor real.</div>':''}${liq<0?'<div class="al r" style="margin-top:10px">La liquidez sale en negativo: revisa el saldo o las compras.</div>':''}
@@ -774,6 +831,170 @@ return`<div class="card"><h2>Inversión en MyInvestor</h2>${top}
 <button class="chip" style="margin-top:8px" onclick="invRun(true)">Actualizar precios ahora</button>
 ${I.funds.map(invForm).join('')}${invForm()}</details>
 <div class="tip">Valor orientativo: participaciones × último precio publicado, que llega con uno o dos días de retraso. El dato oficial es el de MyInvestor.</div></div>`}
+// ---- Apartado Inversiones (solo ordenador) ----
+const IVW={t:'res',k:'ytd',a:'',b:'',cmp:false,ca:'',cb:'',pm:null,pr:null,py:10},CH={};
+const ivStart=()=>S.inv.funds.flatMap(x=>(x.old||[]).map(o=>o.d)).concat(S.inv.since||today()).sort()[0];
+const ivV=d=>d<ivStart()?0:sum(S.inv.funds,x=>valF(x,d)),ivC=d=>d<ivStart()?0:sum(S.inv.funds,x=>cost(x,d));
+const pc=v=>v===null?'—':(v>0?'+':'')+nu(v,1)+' %',sg=v=>(v>0?'+':'')+f(v),kl=v=>v<0?'neg':v>0?'pos':'';
+function ivDays(a,b){const s=new Set([a,b]);S.inv.funds.forEach(x=>{(x.old||[]).forEach(o=>s.add(o.d));Object.keys(serie(x)).forEach(d=>s.add(d))});S.inv.buys.forEach(q=>s.add(q.d));if(S.inv.since)s.add(S.inv.since);return[...s].filter(d=>d>=a&&d<=b).sort()}
+// Rentabilidad sin el efecto de lo que aportas: se encadena tramo a tramo
+function ivStats(a,b){const st=ivStart(),end=b>today()?today():b,from=a<st?st:a,p=addD(from,-1),v0=ivV(p),c0=ivC(p),v1=ivV(end),c1=ivC(end);
+let pv=v0,pcst=c0,k=1,any=false;for(const d of ivDays(from,end)){const v=ivV(d),c=ivC(d),fl=c-pcst,base=pv>0?pv:fl;if(base>0){k*=pv>0?(v-fl)/pv:v/fl;any=true}pv=v;pcst=c}
+return{a:from,b:end,v0,v1,ap:rnd(c1-c0),g:rnd(v1-v0-(c1-c0)),r:any?(k-1)*100:null}}
+function ivRange(){const t=today(),y=t.slice(0,4),st=ivStart(),k=IVW.k,back=n=>{const x=new Date(t+'T12:00'),day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()-n);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return addD(ymd(x),1)};
+let a=st,b=t;if(k=='1m')a=back(1);else if(k=='3m')a=back(3);else if(k=='6m')a=back(6);else if(k=='1a')a=back(12);else if(k=='ytd')a=y+'-01-01';else if(/^\d{4}$/.test(k)){a=k+'-01-01';b=k+'-12-31'}else if(k=='cus'){a=IVW.a||st;b=IVW.b||t}
+if(b>t)b=t;if(a<st)a=st;if(a>b)a=b;return[a,b]}
+function ivSet(k){IVW.k=k;R()}
+function ivDate(which,v){if(!v)return;const[a,b]=ivRange();IVW.a=a;IVW.b=b;IVW.k='cus';IVW[which]=v;if(IVW.a>IVW.b){const x=IVW.a;IVW.a=IVW.b;IVW.b=x}R()}
+// Gráfico de líneas con cifras al pasar el ratón y zoom arrastrando
+function lchart(id,days,ser,fmt,label){if(days.length<2)return'<p class="mut">No hay datos suficientes en este periodo.</p>';
+const W=1000,H=300,ms=d=>+new Date(d+'T12:00'),t0=ms(days[0]),t1=ms(days[days.length-1]),all=ser.flatMap(s=>s.v);let mn=Math.min(...all),mx=Math.max(...all);const ticks=ivTicks(mn,mx);mn=ticks[0];mx=ticks[ticks.length-1];const L=76;
+const X=d=>L+(ms(d)-t0)/(t1-t0||1)*(W-L-10),Y=v=>H-24-(v-mn)/(mx-mn)*(H-44);CH[id]={days,ser,fmt,X:days.map(X)};
+return`<div class="ivc" id="${id}" onmousemove="ivMove(event,'${id}')" onmouseleave="ivOut('${id}')" onmousedown="ivDown(event,'${id}')" onmouseup="ivUp(event,'${id}')" ondblclick="ivSet('all')">
+<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${label}">${ticks.map(v=>`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-10}" y="${Y(v)+4}" font-size="15" text-anchor="end" fill="var(--mut)">${label.startsWith('Precio')?ivN(v)+' %':ivN(v)+' €'}</text>`).join('')}
+${ser[0].area?`<polygon points="${X(days[0])},${Y(mn)} ${days.map((d,i)=>X(d).toFixed(1)+','+Y(ser[0].v[i]).toFixed(1)).join(' ')} ${X(days[days.length-1])},${Y(mn)}" fill="${ser[0].c}" opacity=".08"/>`:''}
+${ser.map(s=>`<polyline points="${days.map((d,i)=>X(d).toFixed(1)+','+Y(s.v[i]).toFixed(1)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="${s.dash?2:2.6}" ${s.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round"/>`).join('')}
+<rect class="sel" y="0" height="${H-20}" width="0" fill="var(--acc)" opacity=".12"/><line class="cur" y1="0" y2="${H-20}" stroke="var(--tx)" stroke-width="1" opacity="0"/>
+<text x="${L}" y="${H-4}" font-size="15" fill="var(--mut)">${sd(days[0])}</text><text x="${W-8}" y="${H-4}" font-size="15" text-anchor="end" fill="var(--mut)">${sd(days[days.length-1])}</text></svg>
+<div class="ivtip" hidden></div></div><div class="lg">${ser.map(s=>`<span style="--c:${s.c}">${s.n}</span>`).join('')}</div>`}
+const ivN=v=>Math.round(v).toLocaleString('es-ES',{useGrouping:'always'});
+function ivTicks(a,b){const span=b-a||Math.abs(b)||1,raw=span/4,m=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(x=>x*m).find(x=>x>=raw),out=[];for(let v=Math.floor(a/step)*step;;v+=step){out.push(+v.toFixed(6));if(v>=b&&out.length>1)break}return out}
+// Barras de ganancia o pérdida por mes
+function ivBars(M){if(!M.length)return'';const W=660,H=220,mx=Math.max(1,...M.map(m=>m.g)),mn=Math.min(0,...M.map(m=>m.g)),Y=v=>12+(mx-v)/(mx-mn||1)*(H-40),L=76,w=(W-L-10)/M.length,lab=Math.ceil(M.length/12);
+return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ganancia por mes">${[...new Set([mn,0,mx])].map(v=>`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-10}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="var(--mut)">${ivN(v)} €</text>`).join('')}
+${M.map((m,i)=>{const d=new Date(m.m+'-01T12:00');return`<rect x="${L+i*w+w*.18}" y="${Math.min(Y(m.g),Y(0))}" width="${Math.min(46,w*.64)}" height="${Math.max(1,Math.abs(Y(m.g)-Y(0)))}" rx="3" fill="${m.g<0?'#b4493c':'var(--acc)'}"><title>${loc(d,{month:'long',year:'numeric'})}: ${sg(m.g)}</title></rect>${i%lab?'':`<text x="${L+i*w+w*.18}" y="${H-6}" font-size="12" fill="var(--mut)">${loc(d,{month:'short'})}${d.getMonth()==0||i==0?' '+String(d.getFullYear()).slice(2):''}</text>`}`}).join('')}</svg>`}
+function ivAt(e,id){const c=CH[id],el=$(id).querySelector('svg').getBoundingClientRect(),x=(e.clientX-el.left)/el.width*1000;let best=0;c.X.forEach((v,i)=>{if(Math.abs(v-x)<Math.abs(c.X[best]-x))best=i});return best}
+function ivMove(e,id){const c=CH[id],i=ivAt(e,id),box=$(id),line=box.querySelector('.cur'),tip=box.querySelector('.ivtip'),x=c.X[i];
+line.setAttribute('x1',x);line.setAttribute('x2',x);line.setAttribute('opacity','.5');
+tip.hidden=false;tip.innerHTML='<strong>'+sd(c.days[i])+'</strong>'+c.ser.map(s=>`<span style="--c:${s.c}">${s.n}: ${c.fmt(s.v[i])}</span>`).join('')+(id=='ivch'?`<span>Ganancia: ${sg(rnd(c.ser[0].v[i]-c.ser[1].v[i]))}</span>`:'');
+tip.style.left=x>600?'auto':(x/10+1.5)+'%';tip.style.right=x>600?(100-x/10+1.5)+'%':'auto';
+if(c.from!==undefined){const s=box.querySelector('.sel'),a=c.X[c.from];s.setAttribute('x',Math.min(a,x));s.setAttribute('width',Math.abs(x-a))}}
+function ivOut(id){const b=$(id);if(!b)return;b.querySelector('.cur').setAttribute('opacity','0');b.querySelector('.ivtip').hidden=true;b.querySelector('.sel').setAttribute('width','0');CH[id].from=undefined}
+function ivDown(e,id){e.preventDefault();CH[id].from=ivAt(e,id)}
+function ivUp(e,id){const c=CH[id],i=ivAt(e,id),j=c.from;c.from=undefined;if(j===undefined||Math.abs(i-j)<1)return;IVW.k='cus';IVW.a=c.days[Math.min(i,j)];IVW.b=c.days[Math.max(i,j)];R()}
+// Meses y años
+function ivMonths(a,b){const out=[];let m=a.slice(0,7);while(m<=b.slice(0,7)){const y=+m.slice(0,4),n=+m.slice(5,7),first=m+'-01',last=ymd(new Date(y,n,0,12)),s=ivStats(first<a?a:first,last>b?b:last);s.m=m;out.push(s);m=n==12?(y+1)+'-01':y+'-'+String(n+1).padStart(2,'0')}return out}
+const ivYears=()=>{const st=+ivStart().slice(0,4),e=+today().slice(0,4),l=[];for(let y=st;y<=e;y++){const s=ivStats(y+'-01-01',y+'-12-31');s.y=y;l.push(s)}return l};
+// Impuestos si vendieras hoy (base del ahorro 2026)
+const TR=[[6000,19],[44000,21],[150000,23],[100000,27],[Infinity,30]];
+function ivTax(g){let r=Math.max(0,g),t=0;for(const[w,p]of TR){const q=Math.min(r,w);t+=q*p/100;r-=q;if(r<=0)break}return rnd(t)}
+// Proyección
+const ivMonthly=()=>rnd(S.inv.funds.reduce((a,x)=>a+plansOf(x).reduce((s,q)=>s+(q.amt||0)*(q.every=='7'?52/12:q.every=='14'?26/12:1),0),0));
+function ivFut(v,m,r,y){const k=Math.pow(1+r/100,1/12),l=[v];for(let i=1;i<=y*12;i++){v=v*k+m;if(i%12==0)l.push(rnd(v))}return l}
+function ivP(key,v){const n=pf(v);if(key=='pm')IVW.pm=n>=0?n:null;else if(key=='py')IVW.py=Math.min(40,Math.max(1,Math.round(n)||10));else IVW.pr=String(v).trim()===''||isNaN(n)?null:Math.min(30,Math.max(-10,n));R()}
+// Media histórica anual del S&P 500 desde 1957, con dividendos, en dólares
+const SPX=10.66,rp=r=>(r>0?'+':'')+r.toLocaleString('es-ES',{maximumFractionDigits:2})+' %';
+// Caída del precio desde su máximo y niveles de aviso
+const DDL=[7.5,10,12.5,15,20],DDK='lara_dd_visto';let ddMem={};
+function ivDD(x,at){const t=at||today(),pub=Object.assign({},(PX[x.isin]||{}).s,x.man),all=serie(x),top=o=>Object.keys(o).filter(d=>d<=t&&o[d]>0).reduce((m,d)=>!m||o[d]>m.p?{p:o[d],d}:m,null);
+const keys=Object.keys(all).filter(d=>d<=t).sort();if(!keys.length)return null;const last=keys[keys.length-1],now=all[last];
+let m=top(pub),old=top(all),approx=false;
+// los precios sacados de órdenes llevan redondeo: solo cuentan como máximo si lo superan con margen
+if(!m||old.p>m.p*1.03){m=old;approx=!pub[old.d]}
+if(now>m.p)m={p:now,d:last};
+const dd=Math.max(0,(1-now/m.p)*100),lv=DDL.filter(l=>dd>=l-.005).pop()||0;return{x,now,last,max:m.p,md:m.d,dd,lv,next:DDL.find(l=>dd<l-.005),approx}}
+const ivDDs=()=>(S.inv&&S.inv.funds||[]).filter(x=>units(x)>0).map(x=>ivDD(x)).filter(Boolean);
+const pd=v=>v<0.05?'en máximos':'−'+nu(v,1)+' %';
+const ddSeen=()=>{if(DEMO)return ddMem;try{return JSON.parse(localStorage.getItem(DDK))||{}}catch(e){return ddMem}};
+function ddStore(o){ddMem=o;if(!DEMO)try{localStorage.setItem(DDK,JSON.stringify(o))}catch(e){}}
+function ddPaint(){document.querySelectorAll('.ddal').forEach(e=>e.remove());if(tab=='gas')return;const w=ddBanner();if(w)$('app').insertAdjacentHTML('afterbegin',w)}
+function ddOk(){const o=ddSeen();ivDDs().forEach(q=>o[q.x.isin]=q.lv);ddStore(o);R()}
+function ddBanner(){const l=ivDDs(),o=ddSeen();let ch=false;l.forEach(q=>{if((o[q.x.isin]||0)>q.lv){o[q.x.isin]=q.lv;ch=true}});if(ch)ddStore(o);
+const n=l.filter(q=>q.lv>(o[q.x.isin]||0));if(!n.length)return'';
+return`<div class="ddal" role="alert"><div>${n.map(q=>`<strong>${esc(q.x.name)} está un ${nu(q.dd,1)} % por debajo de su máximo</strong><small>Has pasado el nivel del ${nu(q.lv,q.lv%1?1:0)} % · precio del ${sd(q.last)}</small>`).join('')}<small>${ivLiqTxt()}</small></div><button class="chip" onclick="ddOk()">Entendido</button></div>`}
+function ddCard(){const l=ivDDs();if(!l.length)return'';const w=sum(l,q=>valF(q.x)),all=w?sum(l,q=>q.dd*valF(q.x))/w:0;
+return`<div class="card"><h2>Distancia al máximo</h2><div class="mut">Tu cartera: <strong>${pd(all)}</strong> (media según lo que pesa cada fondo)</div>
+${l.map(q=>`<div class="ddrow"><div class="ddh"><span>${esc(q.x.name)}</span><b class="${q.lv?'neg':''}">${pd(q.dd)}</b></div>
+<div class="ddlv">${DDL.map(v=>`<span class="${q.dd>=v-.005?'on':''}">${nu(v,v%1?1:0)} %</span>`).join('')}</div>
+<small>Máximo ${f(q.max)} (${loc(new Date(q.md+'T12:00'),{day:'numeric',month:'short',year:'numeric'})}${q.approx?', aproximado':''}) · ahora ${f(q.now)} (${sd(q.last)})${q.next?' · siguiente aviso a '+f(q.max*(1-q.next/100)):''}</small></div>`).join('')}
+<div class="tip">Se mide el precio de cada fondo, así tus compras no tapan las bajadas. Que caiga no significa que vaya a recuperarse pronto.</div></div>`}
+// Para cuánto da la liquidez: recorre las próximas compras programadas
+function ivCover(){const liq=bal(MI),m=ivMonthly(),next=(d,e)=>{if(e=='7'||e=='14')return addD(d,+e);const x=new Date(d+'T12:00'),n=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+1);x.setDate(Math.min(n,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return ymd(x)};
+const q=S.inv.funds.flatMap(f=>plansOf(f).filter(p=>p.amt>0&&p.next).map(p=>({d:p.next,a:p.amt,e:p.every})));let left=liq,n=0,last='',miss='';
+while(q.length&&n<2000){q.sort((a,b)=>a.d.localeCompare(b.d));const c=q[0];if(c.a>left+.001){miss=c.d;break}left=rnd(left-c.a);n++;last=c.d;c.d=next(c.d,c.e)}
+return{liq,m,n,last,miss,left,months:m?Math.max(0,liq)/m:0}}
+function ivLiqTxt(){const c=ivCover();return'Liquidez en MyInvestor: '+f(c.liq)+(c.m?', para '+nu(c.months,1)+' meses de tus compras':'')}
+function liqCard(){const c=ivCover();return`<div class="card"><h2>Dinero disponible</h2><div class="ivbig">${f(c.liq)}</div>${c.m?`<p><strong>Para ${nu(c.months,1)} meses</strong> al ritmo actual (${f(c.m)} al mes de media).</p>
+<div class="mut">${c.n?'Cubre '+c.n+' compras programadas, hasta el '+loc(new Date(c.last+'T12:00'),{day:'numeric',month:'short',year:'numeric'})+'.':'No llega ni para la próxima compra.'}${c.miss?' La primera sin dinero sería el '+loc(new Date(c.miss+'T12:00'),{day:'numeric',month:'short',year:'numeric'})+'.':''}</div>`:'<p class="mut">No tienes compras periódicas configuradas.</p>'}
+<div class="tip">Sale del saldo que tengas puesto en Cuentas, menos las compras registradas. Si metes dinero extra, habrá menos para las automáticas.</div></div>`}
+// Compras extra hechas aprovechando caídas
+function ivExtra(){const g=id=>document.getElementById(id).value,x=S.inv.funds.find(y=>y.id==g('xf')),d=g('xd'),a=pf(g('xa'));let u=pf(g('xu'));
+if(!x||!(a>0)){toast('Pon el fondo y el importe');return}if(!d||d>today()||d<(S.inv.since||d)){toast('La fecha debe estar entre el '+sd(S.inv.since)+' y hoy');return}
+const est=!(u>0);if(est){const px=pxOn(x,d);if(!px){toast('No hay precio: escribe las participaciones');return}u=+(a/px).toFixed(6)}
+const q=ivDD(x,d);S.inv.buys.push({id:x.id+'@x'+Date.now(),f:x.id,d,a:rnd(a),u,est,extra:1,lv:q?q.lv:0,dd:q?+q.dd.toFixed(2):0});save();R()}
+function extraCard(){const l=S.inv.buys.filter(b=>b.extra).sort((a,b)=>b.d.localeCompare(a.d)),name=b=>S.inv.funds.find(x=>x.id==b.f),now=b=>rnd(b.u*(pxOn(name(b),today())||0)),A=sum(l,b=>b.a),V=sum(l,now);
+return`<div class="card"><h2>Compras extra</h2><div class="ivrow"><select id="xf" aria-label="Fondo">${S.inv.funds.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><input id="xd" type="date" aria-label="Fecha" value="${today()}" min="${S.inv.since||''}" max="${today()}"><input id="xa" type="text" inputmode="decimal" placeholder="Importe €" aria-label="Importe"><input id="xu" type="text" inputmode="decimal" placeholder="Particip." aria-label="Participaciones (opcional)"><button class="chip" onclick="ivExtra()">Registrar</button></div>
+<div class="tip">Se suma a tu cartera y se resta de la liquidez. Si dejas las participaciones vacías, se calculan con el precio de ese día.</div>
+${l.length?tbl(['Fecha','Fondo','Caída al comprar','Pagado','Vale hoy','Resultado',''],l.map(b=>`<tr><td>${sd(b.d)}</td><td>${esc(name(b).name)}</td><td>${pd(b.dd||0)}</td><td>${f(b.a)}</td><td>${f(now(b))}</td><td class="${kl(now(b)-b.a)}">${pc((now(b)/b.a-1)*100)}</td><td><button class="chip" onclick="invEditB('${b.id}')">Editar</button> <button class="chip" onclick="invDelB('${b.id}')">Borrar</button></td></tr>`).concat(`<tr><td><strong>Total</strong></td><td></td><td></td><td><strong>${f(A)}</strong></td><td><strong>${f(V)}</strong></td><td class="${kl(V-A)}"><strong>${pc((V/A-1)*100)}</strong></td><td></td></tr>`)):'<p class="mut">Aún no has registrado ninguna.</p>'}</div>`}
+// Historial de caídas del 5 % o más, con precios publicados o puestos a mano
+function ivFalls(x){const o=Object.assign({},(PX[x.isin]||{}).s,x.man),out=[];let pk=null,low=null;
+Object.keys(o).filter(d=>d<=today()&&o[d]>0).sort().forEach(d=>{const p=o[d];if(!pk||p>=pk.p){if(low&&(1-low.p/pk.p)>=.05)out.push({a:pk,b:low,r:d});pk={p,d};low=null}else if(!low||p<low.p)low={p,d}});
+if(low&&(1-low.p/pk.p)>=.05)out.push({a:pk,b:low,r:null});return out}
+function fallsCard(){const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5),dt=d=>loc(new Date(d+'T12:00'),{day:'numeric',month:'short',year:'numeric'});
+const l=S.inv.funds.flatMap(x=>ivFalls(x).map(q=>Object.assign({x},q))).sort((a,b)=>b.a.d.localeCompare(a.a.d));
+return`<div class="card"><h2>Historial de caídas</h2>${l.length?tbl(['Fondo','Máximo','Suelo','Bajó','Recuperado','Duró'],l.map(q=>`<tr><td>${esc(q.x.name)}</td><td>${dt(q.a.d)}</td><td>${dt(q.b.d)}</td><td class="neg">${pd((1-q.b.p/q.a.p)*100)}</td><td>${q.r?dt(q.r):'aún no'}</td><td>${days(q.a.d,q.r||today())} días</td></tr>`)):'<p class="mut">No ha habido ninguna caída del 5 % o más.</p>'}
+<div class="tip">Caídas del 5 % o más desde que hay precios publicados (enero de 2026). Es muy poco tiempo: ha habido caídas mucho mayores y más largas en bolsa.</div></div>`}
+// Precio de una fecha pasada, a mano
+function ivPast(id){const x=S.inv.funds.find(y=>y.id==id),d=document.getElementById('pd'+id).value,v=pf(document.getElementById('pp'+id).value);
+if(!d||d>today()||!(v>0)){toast('Pon una fecha pasada y el precio');return}(x.man||(x.man={}))[d]=v;save();genInv();R();toast('Precio guardado')}
+function ivPastDel(id,d){const x=S.inv.funds.find(y=>y.id==id);delete x.man[d];save();R()}
+const pastBox=x=>`<p class="lab" style="margin-top:12px">Precio de una fecha pasada</p><div class="ivrow"><input id="pd${x.id}" type="date" max="${today()}" aria-label="Fecha"><input id="pp${x.id}" type="text" inputmode="decimal" placeholder="€ por participación" aria-label="Precio"><button class="chip" onclick="ivPast('${x.id}')">Guardar precio</button></div>${Object.keys(x.man||{}).sort().map(d=>`<span class="chip">${sd(d)}: ${f(x.man[d])} <button class="x" aria-label="Borrar precio" onclick="ivPastDel('${x.id}','${d}')">×</button></span>`).join(' ')}`;
+// Huecos: tramos sin ningún precio de un fondo
+function ivGaps(a,b){return S.inv.funds.filter(x=>units(x)>0).filter(x=>{const k=Object.keys(serie(x)).sort();let prev=k.filter(d=>d<=a).pop()||a;const inside=k.filter(d=>d>a&&d<b).concat(b);if(!k.length)return true;return inside.some(d=>{const gap=(new Date(d)-new Date(prev))/864e5;prev=d;return gap>75})})}
+const tbl=(head,rows)=>`<div class="ivscroll"><table class="ivt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+function vInvt(){const I=IV(),bar='<div class="dbar"><button class="b" onclick="ivPdf()">Informe en PDF</button><button class="chip" onclick="ivCsv()">CSV (Excel)</button></div>';
+if(!I.funds.length)return`<div class="card"><h2>Inversiones</h2><p class="mut">Todavía no hay fondos. Añade el primero aquí.</p></div>${invCard()}`;
+const t=today(),y=t.slice(0,4),st=ivStart(),[a,b]=ivRange(),P=ivStats(a,b),ALL=ivStats(st,t),YR=ivStats(y+'-01-01',t),val=ivV(t),cst=ivC(t),gain=rnd(val-cst),tax=ivTax(gain),gaps=ivGaps(a,b);
+const years=ivYears(),quick=[['1m','1 mes'],['3m','3 meses'],['6m','6 meses'],['ytd','Este año'],['1a','1 año'],['all','Todo']];
+const days=ivDays(a,b),names=I.funds.map(x=>x.name),FC=['#1f6f5c','#d98a2b','#4a78b5','#3a9db0'];
+const perf=I.funds.map((x,i)=>{const base=pxOn(x,a);return{n:x.name,c:FC[i%4],v:days.map(d=>base?rnd((pxOn(x,d)/base-1)*100):0)}});
+const funds=I.funds.map((x,i)=>{const v=valF(x),c=cost(x),p0=pxOn(x,a),p1=pxOn(x,b);return`<tr><td><i style="background:${FC[i%4]}"></i>${esc(x.name)}<small>${esc(x.isin)}</small></td><td>${nu(units(x),2)}</td><td>${f(c)}</td><td>${f(v)}</td><td class="${kl(v-c)}">${sg(rnd(v-c))}</td><td class="${kl(v-c)}">${pc(c?(v-c)/c*100:null)}</td><td class="${kl(p1-p0)}">${pc(p0?(p1/p0-1)*100:null)}</td><td>${val?nu(v/val*100,1):0} %</td></tr>`});
+const M=ivMonths(a,b).reverse();
+let cmp='';if(IVW.cmp){const ca=IVW.ca||(a.slice(0,4)-1)+a.slice(4),cb=IVW.cb||(b.slice(0,4)-1)+b.slice(4),Q=cb<st?null:ivStats(ca,cb);
+const row=(l,f1)=>`<tr><td>${l}</td><td>${f1(P)}</td><td>${Q?f1(Q):'—'}</td></tr>`;
+cmp=`<div class="card"><h2>Comparar dos periodos</h2><div class="ivrow">Segundo periodo: <input type="date" value="${ca}" onchange="IVW.ca=this.value;R()"> a <input type="date" value="${cb}" onchange="IVW.cb=this.value;R()"></div>${Q?'':'<div class="al">En ese periodo todavía no invertías.</div>'}
+${tbl(['','Elegido<br><small>'+sd(P.a)+' – '+sd(P.b)+'</small>','Comparado<br><small>'+(Q?sd(Q.a)+' – '+sd(Q.b):'')+'</small>'],[row('Aportado',s=>f(s.ap)),row('Ganancia o pérdida',s=>sg(s.g)),row('Rentabilidad',s=>pc(s.r)),row('Valor al final',s=>f(s.v1))])}</div>`}
+const pm=IVW.pm===null?ivMonthly():IVW.pm,rate=IVW.pr===null?SPX:IVW.pr,sc=[...new Set([2,5,rate])].sort((p,q)=>p-q),fut=sc.map(r=>ivFut(val,pm,r,IVW.py)),base=ivFut(cst,pm,0,IVW.py),yrs=base.map((_,i)=>(+y+i)+'-12-31');
+const yg=ivGaps(y+'-01-01',t),TABS2=[['res','Resumen'],['fon','Fondos'],['his','Histórico'],['pro','Proyección'],['cai','Caídas'],['ges','Gestionar']];
+const head=`<div class="ivtop"><div class="ivtabs">${TABS2.map(x=>`<button class="${IVW.t==x[0]?'on':''}" onclick="IVW.t='${x[0]}';R()">${x[1]}</button>`).join('')}</div>${bar}</div>`;
+const hero=`<div class="card ivhero"><div><div class="k">Valor hoy</div><div class="ivbig">${f(val)}</div><div class="ivpill ${kl(gain)}">${sg(gain)} · ${pc(cst?gain/cst*100:null)}</div><div class="mut">sobre ${f(cst)} aportados</div></div>
+<div class="ivside"><div><div class="k">Ganado en ${y}${yg.length?'*':''}</div><div class="v ${kl(YR.g)}">${sg(YR.g)}</div></div><div><div class="k">Rentabilidad ${y}${yg.length?'*':''}</div><div class="v ${kl(YR.r)}">${pc(YR.r)}</div></div><div><div class="k">Aportado en ${y}</div><div class="v">${f(YR.ap)}</div></div><div><div class="k">Aportación al mes</div><div class="v">${f(ivMonthly())}</div></div></div></div>
+${yg.length?`<div class="tip ivnote">* Aproximado: faltan precios de ${yg.map(x=>esc(x.name)).join(' y ')} antes de enero de ${y}, y parte de esa ganancia puede ser anterior.</div>`:''}`;
+const periods=`<div class="ivrow">${quick.map(q=>`<button class="chip ${IVW.k==q[0]?'on':''}" onclick="ivSet('${q[0]}')">${q[1]}</button>`).join('')}<select onchange="if(this.value)ivSet(this.value)" aria-label="Año"><option value="">Año…</option>${years.map(x=>`<option ${IVW.k==x.y?'selected':''}>${x.y}</option>`).join('')}</select><span class="ivsp"></span><input type="date" aria-label="Desde" value="${a}" min="${st}" max="${t}" onchange="ivDate('a',this.value)"> – <input type="date" aria-label="Hasta" value="${b}" min="${st}" max="${t}" onchange="ivDate('b',this.value)"></div>`;
+const strip=`<div class="ivstrip"><span>Aportado <b>${f(P.ap)}</b></span><span>Ganado <b class="${kl(P.g)}">${sg(P.g)}</b></span><span>Rentabilidad <b class="${kl(P.r)}">${pc(P.r)}</b></span><span>Valor al final <b>${f(P.v1)}</b></span></div>${gaps.length?`<div class="tip">Periodo con más de dos meses sin precios de ${gaps.map(x=>esc(x.name)).join(' y ')}: cifras aproximadas.</div>`:''}`;
+const alloc=`<div class="card"><h2>Reparto</h2><div class="ivalloc">${I.funds.map((x,i)=>`<i style="width:${val?valF(x)/val*100:0}%;background:${FC[i%4]}"></i>`).join('')}</div><div class="ivleg">${I.funds.map((x,i)=>`<div><i style="background:${FC[i%4]}"></i><span>${esc(x.name)}</span><b>${f(valF(x))}</b><small class="${kl(valF(x)-cost(x))}">${val?nu(valF(x)/val*100,0):0} % · ${pc(cost(x)?(valF(x)-cost(x))/cost(x)*100:null)}</small></div>`).join('')}</div></div>`;
+let body='';
+if(IVW.t=='res')body=`${hero}${ddCard()}<div class="card"><h2>Evolución</h2>${periods}${strip}
+${lchart('ivch',days,[{n:'Valor',c:'var(--acc)',area:1,v:days.map(ivV)},{n:'Aportado',c:'var(--mut)',dash:1,v:days.map(ivC)}],f,'Valor y aportado')}
+<div class="tip">Pasa el ratón para ver cada día, arrastra para ampliar y haz doble clic para verlo todo.</div></div>
+<div class="drow ivsplit"><div class="card"><h2>Ganancia por mes</h2>${ivBars(ivMonths(st,t).slice(-12))}<div class="tip">Últimos 12 meses, sin contar lo que aportas.</div></div>${alloc}</div>`;
+else if(IVW.t=='fon')body=`<div class="card">${periods}<h2>Tus fondos</h2>${tbl(['Fondo','Particip.','Aportado','Valor','Ganancia','Sobre aportado','Precio en el periodo','Peso'],funds)}
+<p class="lab" style="margin-top:18px">Precio de cada fondo en el periodo</p>${lchart('ivfu',days,perf,v=>pc(rnd(v)),'Precio de cada fondo')}</div>`;
+else if(IVW.t=='his')body=`<div class="card">${periods}<label class="ivcheck"><input type="checkbox" ${IVW.cmp?'checked':''} onchange="IVW.cmp=this.checked;R()"> Comparar con otro periodo</label>${strip}</div>${cmp}
+<div class="drow k2"><div class="card"><h2>Mes a mes</h2>${tbl(['Mes','Aportado','Ganancia','Rent.','Valor'],M.map(s=>`<tr><td>${loc(new Date(s.m+'-01T12:00'),{month:'short',year:'numeric'})}</td><td>${f(s.ap)}</td><td class="${kl(s.g)}">${sg(s.g)}</td><td class="${kl(s.r)}">${pc(s.r)}</td><td>${f(s.v1)}</td></tr>`))}</div>
+<div class="dcol"><div class="card"><h2>Por año</h2>${tbl(['Año','Aportado','Ganancia','Rent.','Valor'],years.slice().reverse().map(s=>`<tr><td>${s.y}</td><td>${f(s.ap)}</td><td class="${kl(s.g)}">${sg(s.g)}</td><td class="${kl(s.r)}">${pc(s.r)}</td><td>${f(s.v1)}</td></tr>`))}</div>
+<div class="card"><h2>Si vendieras todo hoy</h2>${tbl(['',''],[`<tr><td>Ganancia</td><td>${sg(gain)}</td></tr>`,`<tr><td>Impuestos estimados</td><td>${f(tax)}</td></tr>`,`<tr><td><strong>Te quedaría</strong></td><td><strong>${f(rnd(val-tax))}</strong></td></tr>`])}<div class="tip">Orientativo: base del ahorro 2026 (19 % hasta 6.000 € de ganancia), sin otras ganancias ni pérdidas tuyas ese año. Traspasar de un fondo a otro no tributa.</div></div></div></div>
+`;
+else if(IVW.t=='pro')body=`<div class="card"><h2>Proyección a futuro</h2><div class="ivrow">Aporto <input type="text" inputmode="decimal" value="${String(pm).replace('.',',')}" onchange="ivP('pm',this.value)"> € al mes · rentabilidad <input type="text" inputmode="decimal" value="${String(rate).replace('.',',')}" onchange="ivP('pr',this.value)"> % al año · durante <input type="text" inputmode="numeric" value="${IVW.py}" onchange="ivP('py',this.value)"> años${IVW.pr!==null?` <button class="chip" onclick="IVW.pr=null;R()">Volver al ${nu(SPX,2)} %</button>`:''}</div>
+<div class="tip">Sugerido: <strong>${nu(SPX,2)} % al año</strong>, media histórica del S&P 500 desde 1957 con dividendos reinvertidos. Es en dólares y sin comisiones, impuestos ni inflación, y no vale para tu fondo de la Eurozona. Compáralo con el 5 % y el 2 %.</div>
+${lchart('ivpr',yrs,sc.map((r,i)=>({n:rp(r)+' al año'+(r===rate?' (elegido)':''),c:r===rate?'var(--acc)':['#d98a2b','#4a78b5','#3a9db0'][i],v:fut[i]})).concat({n:'Solo lo aportado',c:'var(--mut)',dash:1,v:base}),f,'Proyección')}
+${tbl(['Dentro de '+IVW.py+' años','Aportado','Intereses','Valor final'],sc.map((r,i)=>{const v=fut[i][fut[i].length-1],c=base[base.length-1];return`<tr><td>Al ${rp(r)} anual${r===rate?' (elegido)':''}</td><td>${f(c)}</td><td class="${kl(v-c)}">${sg(rnd(v-c))}</td><td><strong>${f(v)}</strong></td></tr>`}))}
+<div class="tip">Interés compuesto: cada mes se gana también sobre lo ya ganado. «Aportado» es lo que llevas puesto más lo que añadirás.</div>
+<div class="al">No es una previsión: es una cuenta con el porcentaje que tú pongas. Un fondo de bolsa puede caer mucho y dar menos de lo aportado.</div></div>`;
+else if(IVW.t=='cai')body=`<div class="drow k2">${ddCard()}${liqCard()}</div>${extraCard()}${fallsCard()}`;
+else body=invCard();
+return head+body}
+function ivRows(){const[a,b]=ivRange();return{a,b,P:ivStats(a,b),M:ivMonths(a,b)}}
+function ivCsv(){const D=ivRows(),n=v=>v.toFixed(2).replace('.',',');dl('inversiones-'+D.a+'_'+D.b+'.csv','\ufeff'+['Mes;Aportado (EUR);Ganancia (EUR);Rentabilidad (%);Valor al final (EUR)'].concat(D.M.map(s=>[s.m,n(s.ap),n(s.g),s.r===null?'':n(s.r),n(s.v1)].join(';'))).join('\r\n'))}
+function ivPdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast('El PDF necesita conexión la primera vez');return}
+const D=ivRows(),K=pdfKit(J),t=today(),val=ivV(t),cst=ivC(t),g=rnd(val-cst),tax=ivTax(g),M=K.M,W=K.W;
+K.cover('Mis inversiones',sd(D.a)+' – '+sd(D.b),'Ganado en el periodo',D.P.g,'Rentabilidad '+pc(D.P.r)+'. Aportado en el periodo: '+f(D.P.ap)+'. Valor al final: '+f(D.P.v1)+'.',D.P.g<0);
+K.kpis([['Valor hoy',f(val)],['Aportado',f(cst)],['Ganancia total',sg(g)],['Impuestos si vendes',f(tax)]]);
+K.title('Tus fondos');K.table([['Fondo',M],['Aportado',100,'right'],['Valor',140,'right'],['Ganancia',W-M,'right']],S.inv.funds.map(x=>[x.name,f(cost(x)),f(valF(x)),sg(rnd(valF(x)-cost(x)))]));
+K.title('Mes a mes',30);K.table([['Mes',M],['Aportado',80,'right'],['Ganancia',125,'right'],['Rentabilidad',160,'right'],['Valor',W-M,'right']],D.M.map(s=>[s.m.slice(5)+'/'+s.m.slice(0,4),f(s.ap),sg(s.g),pc(s.r),f(s.v1)]));
+K.title('Cómo leerlo');K.table([['',M]],[['Cifras orientativas. El dato oficial es el de MyInvestor y el de Hacienda.']]);
+K.end('inversiones-'+D.a+'_'+D.b+'.pdf')}
+
 // ---- Versión de ordenador ----
 const DQ=window.matchMedia('(min-width:1000px)');
 if(DQ.addEventListener)DQ.addEventListener('change',()=>{if(tab!='gas'&&tab!='pre')R()});
@@ -806,7 +1027,7 @@ let dq='',dmore=false;
 function dFilter(v){dq=v;const k=v.trim().toLowerCase();let n=0;document.querySelectorAll('.dmov .li').forEach(e=>{const s=!k||e.textContent.toLowerCase().includes(k);e.style.display=s?'':'none';if(s)n++});const z=$('dnone');if(z)z.hidden=n>0}
 function layout(){const a=$('app');a.dataset.t=tab;if(!DQ.matches)return;
 $('nav').insertAdjacentHTML('beforeend','<button class="dadd" onclick="fab()" title="Atajo: N">+ Apuntar gasto <kbd>N</kbd></button>');
-if(tab=='gas')return;
+if(tab=='gas'||tab=='invt')return;
 if(tab=='res'){const v=mvw;let h='';for(const k of ['r','a','m']){mvw=k;h+=vRes()}mvw=v;a.innerHTML=h;
 a.querySelectorAll('.vseg').forEach(e=>e.remove());a.querySelectorAll('details.md').forEach(d=>{d.querySelector('summary').remove();d.replaceWith(...d.childNodes)})}
 const all=[...a.children],bar=document.createElement('div');bar.className='dbar';
@@ -850,15 +1071,20 @@ if(r()<.38){const c=C[Math.floor(r()*C.length)];add({c:c[0],what:c[1],a:rnd(c[2]
 if(r()<.05)add({c:'Comida',what:'Supermercado Norte',a:rnd(20+r()*40),r:true});
 if(r()<.008)add({k:'i',c:'Extra',what:'',a:30});
 if(r()<.006)add({c:'Otros',what:'Zapatillas',a:rnd(45+r()*30),pu:true})}
-const old=[];for(let i=12;i>0;i--){const p=90+(12-i)*1.3+r()*5;old.push({d:addD(t,-i*30),a:50,u:+(50/p).toFixed(6)})}
+// dos fondos inventados, dos años de compras y precios semanales con una caída para que el panel tenga qué enseñar
+const fondo=(id,isin,name,p0,up,amt)=>{const old=[],man={};let p=p0;for(let w=104;w>=0;w--){const d=addD(t,-w*7),dip=w<40&&w>30?-.022:w<=30&&w>18?.016:0;p*=1+up+dip+(r()-.5)*.03;man[d]=+p.toFixed(2);if(w&&w%2==0)old.push({d,a:amt,u:+(amt/p).toFixed(6)})}
+return{id,isin,name,units0:old.reduce((a,o)=>a+o.u,0),cost0:sum(old,o=>o.a),amt,next:addD(t,7),every:'14',old,man}};
 S=Object.assign(defS(),{paga:300,meta:40,tx,acc:{Revolut:420,'Cuenta de ahorro':900,MyInvestor:150,'Efectivo €':35},since:t,lb:t,rem:false,
-inv:{key:'',since:t,buys:[],funds:[{id:'demof',isin:'XX0000000001',name:'Fondo índice (ficticio)',units0:old.reduce((a,o)=>a+o.u,0),cost0:600,amt:25,next:addD(t,7),every:'14',old,man:{[t]:108}}]}});mig();
+inv:{key:'',since:t,buys:[],funds:[fondo('demof','XX0000000001','Índice Global (ficticio)',92,.0022,40),fondo('demog','XX0000000002','Índice Europa (ficticio)',140,.0014,15)]}});mig();
 invMsg='Precios ficticios.';tab='res';if(+t.slice(8)<8)mo=mprev(cm());
 document.body.insertAdjacentHTML('beforeend',`<div class="demo">Demo · datos ficticios<a href="${location.pathname}">Salir</a></div>`)}
-function R(){const n=tab=='res'||tab=='inf'?['nm',loc(new Date(mo+'-01T12:00'),{month:'long',year:'numeric'})]:(tab=='ano'||tab=='int')?['ny',yr]:tab=='sem'?['nw',wl()]:null;
+function fit(){document.querySelectorAll('#app .big,#app .v').forEach(e=>{e.style.fontSize='';let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&z>14)e.style.fontSize=(--z)+'px'})}
+addEventListener('resize',fit);
+function R(){if(tab=='invt'&&!DQ.matches)tab='cue';const n=tab=='res'||tab=='inf'?['nm',loc(new Date(mo+'-01T12:00'),{month:'long',year:'numeric'})]:(tab=='ano'||tab=='int')?['ny',yr]:tab=='sem'?['nw',wl()]:null;
 $('hn').innerHTML=n?`<button class="x" onclick="${n[0]}(-1)" aria-label="Anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><strong style="text-align:center;font-size:15px">${n[1]}</strong><button class="x" onclick="${n[0]}(1)" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:'';
-$('nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==(tab=='imp'?'cue':tab=='int'?'ano':tab)?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span>${v}</span></button>`).join('');
-$('app').innerHTML={sem:vSem,ano:vAno,res:vRes,gas:vGas,cue:vCue,pre:vPre,inf:vInf,imp:vImp,int:vInt}[tab]();layout();
+const tabs=Object.entries(TABS);if(DQ.matches)tabs.splice(tabs.findIndex(x=>x[0]=='cue')+1,0,['invt','Inversiones']);
+$('nav').innerHTML=tabs.map(([k,v])=>`<button class="${k==(tab=='imp'?'cue':tab=='int'?'ano':tab)?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||'<path d="M3 17l5-6 4 3 8-9M15 5h5v5"/>'}</svg><span>${v}</span></button>`).join('');
+$('app').innerHTML={sem:vSem,ano:vAno,res:vRes,gas:vGas,cue:vCue,invt:vInvt,pre:vPre,inf:vInf,imp:vImp,int:vInt}[tab]();layout();ddPaint();fit();
 if(document.querySelectorAll)document.querySelectorAll('input[inputmode="decimal"]').forEach(e=>{if(e.value&&e.value.indexOf('.')>-1)e.value=e.value.replace('.',',')});$('fab').hidden=tab=='gas';renderPend()}
 if(DEMO)demoData();else try{auto()}catch(e){}genRec();document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else{if(genRec())R();pull().then(()=>invRun());fetchPend()}});
 R();
